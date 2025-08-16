@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> 🖩 Calculator </title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container" >
+
+     <h1>Try our calculator service 🧮</h1>
+     <div class="calculator">
+        <output class="display_space" id="display" ></output>
+
+        <button onclick="clear_space()" class="reset">C</button>
+        <button onclick="modulo()" class="special">%</button> <!--operation--> 
+        <button onclick="add('/')" class="special">&#247;</button><!--operation--> 
+        <button onclick="add('&#215;')" class="special">&#215;</button> <!--operation--> 
+        <button onclick="add(7)">7</button>
+        <button onclick="add(8)">8</button>
+        <button onclick="add(9)">9</button>
+        <button onclick="add('-')" class="special">-</button> <!--operation--> 
+        <button onclick="add(4)">4</button> 
+        <button onclick="add(5)">5</button> 
+        <button onclick="add(6)">6</button>
+        <button onclick="add('+')" class="special">+</button> <!--operation--> 
+        <button onclick="add(1)">1</button> 
+        <button onclick="add(2)">2</button> 
+        <button onclick="add(3)">3</button>
+        <button onclick="calculate()" class="equal">=</button> <!--operation    equale --> 
+        <button onclick="add(0)" class="zero">O</button>
+        <button onclick="add('.')">.</button><!--operation--> 
+     </div>
+
+    </div>
+
+
+
+
+    <script>
+        let dis=document.getElementById("display");
+        function add(num){
+            dis.textContent += num;
+        }
+
+        function calculate(){
+            try{
+                dis.textContent=eval(dis.value);
+            }catch{
+                dis.textContent="error";
+            }
+        }
+
+        function clear_space(){
+            document.getElementById("display").textContent="";
+        }
+
+        function modulo(){
+            dis.textContent=dis.textContent/100;
+        }
+
+
+
+    </script>
+    
+</body>
